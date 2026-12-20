@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dronaid.net/sitemap.xml
+Sitemap: https://dronaid.in/sitemap.xml

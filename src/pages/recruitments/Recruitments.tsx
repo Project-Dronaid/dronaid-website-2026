@@ -1,4 +1,4 @@
-import { ArrowUpRight, Instagram, MapPin } from "lucide-react";
+import { ArrowUpRight, Instagram, MapPin, Phone } from "lucide-react";
 import InteractiveGrid from "../../components/InteractiveGrid";
 import {
   INSTAGRAM_URL,
@@ -8,10 +8,17 @@ import {
 
 const base = import.meta.env.BASE_URL;
 
-const subsystems = [
+const subsystems: {
+  code: string;
+  name: string;
+  eligibleYears: string;
+  description: string;
+  bgImage?: string;
+}[] = [
   {
     code: "ECS",
-    name: "Electronics",
+    name: "Electronics and Control Systems",
+    eligibleYears: "1st Years",
     description:
       "Works on onboard flight controllers, power distribution, telemetry, communications, control systems, and propulsion — everything that makes an airframe fly.",
     bgImage: `${base}subsystems/bg-electronics.svg`,
@@ -19,6 +26,7 @@ const subsystems = [
   {
     code: "MAD",
     name: "Manufacturing, Aerodynamics and Design",
+    eligibleYears: "1st Years",
     description:
       "End-to-end CAD design, aerodynamic analysis, and fabrication of multi-rotor, fixed-wing, and VTOL drones with a focus on structural integrity and payload systems.",
     bgImage: `${base}subsystems/bg-dfm.svg`,
@@ -26,6 +34,7 @@ const subsystems = [
   {
     code: "AIA",
     name: "AI and Automation",
+    eligibleYears: "1st Years",
     description:
       "Develops computer vision models, deep learning pipelines, autonomous navigation, and onboard perception algorithms for real-world UAV missions.",
     bgImage: `${base}subsystems/bg-ai.svg`,
@@ -33,17 +42,31 @@ const subsystems = [
   {
     code: "SW",
     name: "Software",
+    eligibleYears: "1st Years",
     description:
       "Builds the mobile and ground-control applications through which users can place orders, track live telemetry, and interact with autonomous drone delivery systems.",
     bgImage: `${base}subsystems/bg-software.svg`,
   },
   {
+    code: "RES",
+    name: "Research",
+    eligibleYears: "1st Years",
+    description:
+      "Explores emerging UAV technologies, autonomous algorithms, simulations, and experimental prototypes to push the boundaries of next-generation aerial systems.",
+  },
+  {
     code: "MGMT",
     name: "Management",
+    eligibleYears: "1st & 2nd Years",
     description:
       "Handles team coordination, inter-subsystem operations, sponsorships, publicity, outreach, and finance to keep every competition and project on track.",
     bgImage: `${base}subsystems/bg-management.svg`,
   },
+];
+
+const recruitmentContacts = [
+  { name: "Daniel", phone: "+91 79071 20963", href: "tel:+917907120963" },
+  { name: "Asiya", phone: "+91 92076 94454", href: "tel:+919207694454" },
 ];
 
 const Recruitments = () => {
@@ -171,18 +194,25 @@ const Recruitments = () => {
                 className="relative overflow-hidden border border-brand-surface bg-brand-charcoal/90 p-6 sm:p-7 flex flex-col justify-between min-h-[240px] hover:border-brand-cyan/60 transition-colors"
               >
                 {/* Crisp monochrome wireframe vector overlay */}
-                <img
-                  src={sub.bgImage}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-[0.09] [-webkit-mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.45)_50%,transparent_100%)] [mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.45)_50%,transparent_100%)]"
-                />
+                {sub.bgImage && (
+                  <img
+                    src={sub.bgImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-[0.09] [-webkit-mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.45)_50%,transparent_100%)] [mask-image:linear-gradient(to_top,black_0%,rgba(0,0,0,0.45)_50%,transparent_100%)]"
+                  />
+                )}
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="text-xs font-mono uppercase tracking-widest text-brand-muted">
                       0{idx + 1} / {sub.code}
                     </span>
+                    {RECRUITMENTS_OPEN && (
+                      <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan">
+                        {sub.eligibleYears}
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-lg sm:text-xl font-semibold uppercase tracking-wider text-brand-cyan mb-3">
@@ -219,6 +249,26 @@ const Recruitments = () => {
                   ? "Fill out the recruitment form with your preferred subsystem(s). No prior drone experience is required — curiosity and commitment matter most."
                   : "Applications for the current cycle are closed. Follow @projectdronaid on Instagram to stay updated for the next cycle."}
               </p>
+
+              {RECRUITMENTS_OPEN && (
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-brand-light/80">
+                  <span className="uppercase tracking-widest text-brand-muted">
+                    Queries:
+                  </span>
+                  {recruitmentContacts.map((contact) => (
+                    <a
+                      key={contact.name}
+                      href={contact.href}
+                      className="inline-flex items-center gap-1.5 hover:text-brand-cyan transition-colors"
+                    >
+                      <Phone size={12} className="text-brand-cyan" />
+                      <span>
+                        {contact.name}: {contact.phone}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {RECRUITMENTS_OPEN ? (
