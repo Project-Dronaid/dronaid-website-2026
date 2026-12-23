@@ -209,9 +209,14 @@ const Home = () => {
             }
             className="flex flex-col sm:flex-row gap-3 justify-center items-center"
           >
-            <Link
-              to="/"
-              state={{ scrollTo: 'about' }}
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById('about')
+                  ?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="inline-flex items-center justify-center
                 w-44 sm:w-48 py-2.5 text-xs sm:text-sm
                 bg-black/40 hover:bg-white text-white hover:text-black
@@ -219,7 +224,7 @@ const Home = () => {
                 font-medium transition-colors"
             >
               About Us
-            </Link>
+            </a>
 
             <Link
               to="/competitions"
